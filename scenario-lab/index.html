@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091410">
+  <meta name="description" content="Explore Bitcoin market history, a TimesFM 2.5 forecast, and configurable illustrative price paths.">
+  <title>Divergence | BTC Scenario Lab</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5.5 19 12 8 18.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.1 6.4M4 5v6h6"/></symbol>
+    <symbol id="icon-dice" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="3"/><path d="M8.5 8.5h.01m7 0h.01m-3.51 3.5h.01m-3.51 3.5h.01m7 0h.01" stroke-width="2.8"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M5 16v4h14v-4"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5m0-8h.01"/></symbol>
+    <symbol id="icon-sliders" viewBox="0 0 24 24"><path d="M5 6h5m4 0h5M5 12h9m4 0h1M5 18h3m4 0h7M10 4v4m4 2v4m-6 2v4"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand" aria-label="Divergence">
+        <img src="./mark.svg" alt="" width="36" height="36">
+        <span>DIVERGENCE</span>
+      </div>
+      <button class="quiet-button" id="about-button" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#icon-info"/></svg> Data &amp; methodology
+      </button>
+    </div>
+  </header>
+
+  <main class="shell main">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">BTC / USDT <span></span> MARKET RESEARCH</p>
+        <h1 id="page-title">Scenario Lab<span>.</span></h1>
+        <p class="intro-description">Explore Bitcoin price history, a model forecast, and simulated paths.</p>
+      </div>
+      <div class="snapshot">
+        <span class="snapshot-label">Market snapshot</span>
+        <time id="snapshot-date">Loading…</time>
+        <span class="snapshot-source">Binance Spot <b>·</b> <span id="snapshot-age">TimesFM 2.5</span></span>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel chart-panel" aria-labelledby="chart-title">
+        <header class="chart-header">
+          <div class="asset">
+            <div class="asset-icon" aria-hidden="true">₿</div>
+            <div><h2 id="chart-title">Bitcoin</h2><p id="interval-label">BTC/USDT</p></div>
+          </div>
+          <div class="horizon-picker" role="group" aria-label="Forecast horizon">
+            <button type="button" aria-pressed="true" data-horizon="day" disabled>Day</button>
+            <button type="button" aria-pressed="false" data-horizon="week" disabled>Week</button>
+            <button type="button" aria-pressed="false" data-horizon="month" disabled>Month</button>
+            <button type="button" aria-pressed="false" data-horizon="year" disabled>Year</button>
+          </div>
+        </header>
+
+        <dl class="metrics">
+          <div><dt>Last spot close</dt><dd id="spot-value">—</dd></div>
+          <div><dt>Forecast end median</dt><dd id="median-value">—</dd></div>
+          <div><dt>Change vs. spot</dt><dd id="change-value">—</dd></div>
+        </dl>
+
+        <div class="chart-frame" id="chart-frame">
+          <canvas id="chart" tabindex="0" role="img" aria-label="Bitcoin historical candlesticks and price forecast" aria-describedby="chart-instructions"></canvas>
+          <div class="chart-message" id="chart-message" role="status">
+            <strong id="message-heading">Loading market snapshot</strong>
+            <p id="message-detail">Retrieving Bitcoin candles and model forecasts.</p>
+            <button type="button" class="quiet-button" id="retry-button" hidden>Retry</button>
+          </div>
+          <div class="chart-tip" id="chart-tip" hidden></div>
+          <p class="sr-only" id="chart-instructions">Use the left and right arrow keys to inspect chart values. Home and End move to the first and last visible points. Escape closes the tooltip.</p>
+          <p class="sr-only" id="chart-readout" aria-live="polite"></p>
+        </div>
+
+        <ul class="legend" aria-label="Chart legend">
+          <li><span class="swatch candles"></span>Spot candles</li>
+          <li><span class="swatch median"></span>Forecast median</li>
+          <li><span class="swatch band"></span>Model P10–P90</li>
+          <li><span class="swatch paths"></span>Illustrative paths</li>
+          <li id="window-length" class="window-length"></li>
+        </ul>
+
+        <section class="playback" aria-label="Forecast playback">
+          <div class="playback-buttons">
+            <button class="icon-button play-button" id="play" type="button" aria-label="Play forecast" title="Play forecast" disabled>
+              <svg class="icon" aria-hidden="true"><use id="play-icon" href="#icon-play"/></svg>
+            </button>
+            <button class="icon-button reset-button" id="reset" type="button" aria-label="Reset playback" title="Reset playback" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#icon-reset"/></svg>
+            </button>
+          </div>
+          <div class="scrubber">
+            <label class="sr-only" for="timeline">Scenario timeline in UTC</label>
+            <input id="timeline" type="range" min="0" max="1000" value="1000" disabled>
+            <div class="scrubber-labels"><span id="timeline-date">Forecast playback</span><span id="timeline-total">—</span></div>
+          </div>
+          <div class="select-wrap">
+            <label class="sr-only" for="speed">Playback speed</label>
+            <select id="speed" title="Playback speed" disabled><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+          </div>
+        </section>
+      </section>
+
+      <aside class="panel sidebar" aria-labelledby="controls-title">
+        <div class="sidebar-heading">
+          <h2 id="controls-title">Scenario controls</h2>
+          <span class="control-icon"><svg class="icon" aria-hidden="true"><use href="#icon-sliders"/></svg></span>
+        </div>
+        <p class="sidebar-intro">Illustrative paths · not calibrated probabilities</p>
+
+        <div class="control">
+          <span class="control-label" id="path-count-label">Path count</span>
+          <div class="segmented" role="group" aria-labelledby="path-count-label">
+            <button type="button" data-count="1" aria-pressed="false" disabled>1</button>
+            <button type="button" data-count="5" aria-pressed="true" disabled>5</button>
+            <button type="button" data-count="20" aria-pressed="false" disabled>20</button>
+          </div>
+        </div>
+
+        <div class="control">
+          <div class="control-top"><label for="tilt">Scenario tilt</label><output id="tilt-value" for="tilt">Neutral</output></div>
+          <input id="tilt" type="range" min="-1" max="1" step="0.1" value="0" disabled>
+          <div class="range-labels"><span class="bearish">Bearish</span><span class="bullish">Bullish</span></div>
+        </div>
+
+        <div class="control">
+          <div class="control-top"><label for="volatility">Path volatility</label><output id="volatility-value" for="volatility">1.0×</output></div>
+          <input id="volatility" type="range" min="0.5" max="1.5" step="0.05" value="1" disabled>
+          <div class="range-labels"><span>Lower</span><span>Higher</span></div>
+        </div>
+
+        <button class="regenerate" id="regenerate" type="button" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#icon-dice"/></svg> Regenerate paths
+        </button>
+        <p class="seed">Seed <span id="seed-value">—</span></p>
+
+        <div class="control zoom-control">
+          <div class="control-top"><label for="zoom">History zoom</label><output id="zoom-value" for="zoom">1×</output></div>
+          <input id="zoom" type="range" min="1" max="4" step="0.25" value="1" disabled>
+        </div>
+
+        <div class="exports" aria-label="Download options">
+          <button class="quiet-button" id="csv" type="button" aria-label="Download scenario CSV" disabled><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg> CSV</button>
+          <button class="quiet-button" id="png" type="button" aria-label="Download chart PNG" disabled><svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg> PNG</button>
+        </div>
+        <p class="sr-only" id="interaction-status" aria-live="polite"></p>
+      </aside>
+    </div>
+
+    <footer class="site-footer">
+      <span>BTC/USDT · Binance Spot · TimesFM 2.5</span>
+      <span>UTC timestamps · Prices in USDT</span>
+    </footer>
+  </main>
+
+  <dialog class="methodology" id="about-dialog" aria-labelledby="about-heading">
+    <div class="dialog-heading">
+      <h2 id="about-heading">Data &amp; methodology</h2>
+      <form method="dialog"><button class="icon-button" aria-label="Close data and methodology"><svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg></button></form>
+    </div>
+    <div class="dialog-content">
+      <h3>Market data</h3>
+      <p>Historical BTC/USDT candles come from Binance Spot. Each horizon uses its most recent completed candle at the time this snapshot was generated. Timestamps show candle closes in UTC.</p>
+      <p id="generated-at" class="method-window"></p>
+      <h3>TimesFM 2.5 forecast</h3>
+      <p>The solid line shows the model median (P50). The shaded band spans its pointwise P10 and P90 estimates. It describes the model’s range at each forecast step.</p>
+      <p id="method-window" class="method-window"></p>
+      <h3>Illustrative paths</h3>
+      <p>Each seed generates smoothly varying prices using correlated shocks scaled to the model band on either side of the median. Tilt shifts the paths up or down, and volatility changes how far they move from the median. These controls leave the model forecast fixed. Playback reveals the paths through the selected time.</p>
+    </div>
+  </dialog>
+</body>
+</html>

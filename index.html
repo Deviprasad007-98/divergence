@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Divergence — Trading Simulators, Indicators &amp; Market Breakdowns</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml" />
+<style>
+  :root {
+    --bg: #071A12; --panel: #0B2419; --border: #1A4734;
+    --cream: #F3EBD8; --muted: #9DB7AA; --emerald: #2BD999;
+    --coral: #FF5C5C; --gold: #F5B942; --cyan: #4DD4FF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--cream); font-family: "Segoe UI", system-ui, -apple-system, sans-serif; line-height: 1.55; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1260px; margin: 0 auto; padding: 24px 20px 64px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 28px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: 2px; font-size: 16px; }
+  nav { display: flex; flex-wrap: wrap; gap: 10px; }
+  .nav-link { padding: 7px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); font-size: 13px; font-weight: 600; transition: 0.15s; }
+  .nav-link:hover, .nav-link.primary { border-color: var(--emerald); color: var(--cream); background: rgba(43,217,153,0.14); }
+  .hero { margin-bottom: 30px; }
+  .eyebrow { color: var(--gold); font-size: 12px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+  h1 { font-size: 34px; margin-bottom: 8px; }
+  .hero p { color: var(--muted); max-width: 720px; font-size: 15px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin: 32px 0 14px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .sec-head h2 { font-size: 20px; color: var(--cream); }
+  .sec-head span { font-size: 12px; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: 0.15s; }
+  .card:hover { border-color: var(--emerald); transform: translateY(-2px); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; padding: 3px 9px; border-radius: 999px; width: fit-content; }
+  .t-green { background: rgba(43,217,153,0.14); color: var(--emerald); border: 1px solid rgba(43,217,153,0.4); }
+  .t-gold { background: rgba(245,185,66,0.14); color: var(--gold); border: 1px solid rgba(245,185,66,0.4); }
+  .t-cyan { background: rgba(77,212,255,0.14); color: var(--cyan); border: 1px solid rgba(77,212,255,0.4); }
+  .card h3 { font-size: 18px; color: var(--cream); }
+  .card p { font-size: 13.5px; color: var(--muted); }
+  .cta { font-size: 13px; font-weight: 700; color: var(--emerald); }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="./mark.svg" alt="Divergence" width="34" height="34" />
+      <span>DIVERGENCE</span>
+    </div>
+    <nav>
+      <a class="nav-link primary" href="./indicators.html">Indicators Lab (E01–E10)</a>
+      <a class="nav-link" href="./scenario-lab/index.html">BTC Scenario Lab</a>
+      <a class="nav-link" href="#market-breakdowns">Market Breakdowns</a>
+      <a class="nav-link" href="https://www.youtube.com/@Divergence200" target="_blank" rel="noopener">YouTube @Divergence200</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="eyebrow">Simulation-Based Chart Trading</div>
+    <h1>All Simulators, Indicator Labs &amp; Market Breakdowns</h1>
+    <p>Explore interactive Bitcoin candlestick simulators, the 10-episode Technical Indicators series, and dated BTC/USDT market analyses — all unified in one place.</p>
+  </section>
+
+  <div class="sec-head"><h2>1. Interactive Simulators</h2><span>Live Browser Labs</span></div>
+  <div class="grid-2">
+    <a class="card" href="./indicators.html">
+      <span class="tag t-green">10-Episode Interactive Lab</span>
+      <h3>Technical Indicators Simulator (E01–E10)</h3>
+      <p>Test Moving Averages, EMA Ribbons, Supertrend, ADX, RSI, MACD, Stochastic, Bollinger Bands, ATR, Volume/OBV, VWAP, and the 4-Pillar System live on 168 BTC/USDT candles alongside all 10 videos.</p>
+      <span class="cta">Open Indicators Lab →</span>
+    </a>
+    <a class="card" href="./scenario-lab/index.html">
+      <span class="tag t-gold">TimesFM 2.5 Forecast</span>
+      <h3>BTC Scenario Lab</h3>
+      <p>Explore Bitcoin spot candlesticks, TimesFM 2.5 probabilistic P10–P90 forecast bands, and configurable illustrative price-path simulations.</p>
+      <span class="cta">Open BTC Scenario Lab →</span>
+    </a>
+  </div>
+
+  <div class="sec-head"><h2>2. Technical Indicators Video Series (10 Episodes)</h2><span>Categorized Curriculum</span></div>
+  <div class="grid-3">
+    <a class="card" href="./indicators.html">
+      <span class="tag t-green">Trend · E01–E03</span>
+      <h3>E01–E03: Trend &amp; Strength</h3>
+      <p>E01 Moving Averages · E02 EMA Ribbons &amp; Supertrend · E03 ADX &amp; Trend Strength.</p>
+      <span class="cta">Watch &amp; Simulate →</span>
+    </a>
+    <a class="card" href="./indicators.html">
+      <span class="tag t-cyan">Momentum · E04–E06</span>
+      <h3>E04–E06: Momentum &amp; Timing</h3>
+      <p>E04 RSI &amp; Divergences · E05 MACD Momentum · E06 Stochastic &amp; Rate of Change.</p>
+      <span class="cta">Watch &amp; Simulate →</span>
+    </a>
+    <a class="card" href="./indicators.html">
+      <span class="tag t-gold">Volatility, Volume &amp; System · E07–E10</span>
+      <h3>E07–E10: Bands, Flow &amp; Clean System</h3>
+      <p>E07 Bollinger &amp; ATR · E08 Volume &amp; OBV · E09 VWAP &amp; Profile · E10 4-Pillar System.</p>
+      <span class="cta">Watch &amp; Simulate →</span>
+    </a>
+  </div>
+
+  <div class="sec-head" id="market-breakdowns"><h2>3. Daily BTC/USDT Market Breakdowns</h2><span>@Divergence200</span></div>
+  <div class="grid-2">
+    <a class="card" href="https://youtu.be/uz86rryzNYQ" target="_blank" rel="noopener">
+      <span class="tag t-gold">Dec 3, 2026 · Binance Spot 1h</span>
+      <h3>Bitcoin Crashed to $50.9K Before Bouncing to $52.9K</h3>
+      <p>Intraday hourly breakdown review through $59.2K support, heavy volume spikes, and TimesFM 2.5's 24-hour range.</p>
+      <span class="cta">Watch on YouTube →</span>
+    </a>
+    <a class="card" href="https://youtu.be/0-0jAaKXgg4" target="_blank" rel="noopener">
+      <span class="tag t-green">Dec 1, 2026 · Binance Spot 1h</span>
+      <h3>Bitcoin Surged to $61.5K Then Faded Back to $59.7K</h3>
+      <p>Three.js 3D candlestick review of the breakout above $61K and same-day intraday fade.</p>
+      <span class="cta">Watch on YouTube →</span>
+    </a>
+    <a class="card" href="https://youtu.be/LJ23iQxLclQ" target="_blank" rel="noopener">
+      <span class="tag t-cyan">Nov 26, 2026 · Binance Spot 1h</span>
+      <h3>Bitcoin Dipped Below $60K and Bounced. Can It Hold?</h3>
+      <p>Support retest around $60K, momentum check, and 24-hour probabilistic forecast cone.</p>
+      <span class="cta">Watch on YouTube →</span>
+    </a>
+    <a class="card" href="https://youtu.be/I95ZU7knipg" target="_blank" rel="noopener">
+      <span class="tag t-cyan">Nov 24, 2026 · Binance Spot 1h</span>
+      <h3>Bitcoin Lost $60.9K Support. Can It Reclaim It?</h3>
+      <p>Hourly breakdown structure, resistance reclaim levels, and capital-protection framing.</p>
+      <span class="cta">Watch on YouTube →</span>
+    </a>
+  </div>
+
+  <footer>
+    <span>Divergence · @Divergence200</span>
+    <span>Educational market simulations &amp; technical analysis</span>
+  </footer>
+</div>
+</body>
+</html>
